@@ -25,7 +25,7 @@ const {
   classes = {},
   bg = await Astro.slots.render('bg'),
 } = props;
-// Comparison columns live under `comparisonColumns` in the JSON/Tina model so
+// Comparison columns live under `comparisonColumns` in the JSON model so
 // the key doesn't clash with the numeric `columns` grid setting other widgets
 // use; `columns` is kept as a fallback for hand-written usage.
 const columns = props.comparisonColumns ?? props.columns ?? [];
@@ -36,7 +36,7 @@ for (const row of rows) {
   if (last && last.group === row.group) last.rows.push(row);
   else groups.push({ group: row.group, rows: [row] });
 }
-// JSON/Tina stores cell values as strings; "true"/"false" map back to the
+// Cell values stored as strings; "true"/"false" map back to the
 // check/cross icons so the schema can round-trip boolean cells.
 const normalizeValue = (value: unknown) => (value === 'true' ? true : value === 'false' ? false : value);
 const hasGroups = groups.some((g) => g.group);

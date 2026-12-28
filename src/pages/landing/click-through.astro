@@ -1,11 +1,8 @@
 ---
 import Layout from '~/layouts/LandingLayout.astro';
-import TinaIsland from '@tinacms/astro/TinaIsland.astro';
-import PageRenderer from '~/components/tina/PageRenderer.astro';
-import { islands } from '~/lib/tina/islands';
+import PageRenderer from '~/components/widgets/PageRenderer.astro';
 
 import pageJson from '~/data/pages/landing/click-through.json';
-import { getPage } from '~/lib/tina/data';
 
 const pageJsonData = pageJson as {
   title?: string;
@@ -13,10 +10,7 @@ const pageJsonData = pageJson as {
   widgets?: Array<Record<string, any>> | null;
 };
 
-const pageResult = await getPage('landing/click-through.json').catch(() => null);
-const tinaData = pageResult?.data?.page ?? null;
-const page = tinaData ?? pageJsonData;
-
+const page = pageJsonData;
 const metadata = {
   title: page.metadataTitle ?? 'Click-Through Landing Page Example & Guide',
   description:
@@ -27,12 +21,5 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <TinaIsland
-    name="page"
-    wrapper={islands.page.wrapper}
-    params={{ relativePath: 'landing/click-through.json' }}
-    primary
-  >
-    <PageRenderer widgets={page.widgets as Array<Record<string, any>> | null} />
-  </TinaIsland>
+  <PageRenderer widgets={page.widgets as Array<Record<string, any>> | null} />
 </Layout>

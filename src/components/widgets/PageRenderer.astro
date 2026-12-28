@@ -2,9 +2,7 @@
 // Renders a static page from a JSON `widgets` array. Each entry's `type` maps
 // to a widget component; the remaining keys are passed straight through as
 // props (widgets accept title/subtitle/content/bg as HTML strings, so the JSON
-// can hold the same values the hand-written page used to). Used both for the
-// published page (data imported from JSON) and for the visual-editor island
-// re-render (data from Tina), so both stay in sync.
+// can hold the same values the hand-written page used to).
 import Hero from '~/components/widgets/Hero.astro';
 import Hero2 from '~/components/widgets/Hero2.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
@@ -39,7 +37,6 @@ import StickyCTA from '~/components/widgets/StickyCTA.astro';
 import Contact from '~/components/widgets/Contact.astro';
 import Header from '~/components/widgets/Header.astro';
 import Announcement from '~/components/widgets/Announcement.astro';
-import { tinaField } from '@tinacms/astro/tina-field';
 
 const componentMap: Record<string, any> = {
   hero: Hero,
@@ -84,11 +81,7 @@ interface Props {
 }
 const { widgets = [] } = Astro.props;
 
-// Tina (and thus the overlay data) returns explicit `null` for every unset
-// optional field. Widget components rely on destructuring defaults, which only
-// kick in for `undefined`, so a `null` would override them (e.g. `aspect: null`
-// crashes Content's image crop, `items: null` breaks `.length`). Strip nullish
-// keys recursively so the widget defaults apply, and drop null array entries.
+// Strip nullish keys recursively so widget defaults apply, and drop null array entries.
 // An object whose every field was nullish (e.g. `image: { src: null, alt: null }`)
 // would otherwise survive as a truthy `{}`, so collapse it away too.
 
@@ -117,21 +110,13 @@ const clean = (value: any): any => {
 };
 
 const safeWidgets = (widgets ?? []).filter((w): w is Record<string, any> => Boolean(w && w.type));
-
-// A single `data-tina-field` marker lets the visual editor associate the page
-// form with this region (it maps to the first widget's `title`).
-
-const marker =
-  safeWidgets[0] && (safeWidgets[0] as any)._content_source ? tinaField(safeWidgets[0] as any, 'title') : undefined;
 ---
 
-<div data-tina-field={marker}>
-  {
-    safeWidgets.map((widget) => {
-      const Comp = componentMap[widget.type];
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { type, ...props } = clean(widget);
-      return Comp ? <Comp {...props} /> : null;
-    })
-  }
-</div>
+{
+  safeWidgets.map((widget) => {
+    const Comp = componentMap[widget.type];
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { type, ...props } = clean(widget);
+    return Comp ? <Comp {...props} /> : null;
+  })
+}

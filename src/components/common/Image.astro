@@ -43,9 +43,9 @@ const { src, alt: altProp, width, height, widths, format, layout = 'constrained'
 
 // --- Accessibility ---------------------------------------------------------
 // Default to an empty string (decorative) when the caller omits `alt` — the
-// `alt` attribute is required by the platform, but widget data from Tina often
-// carries an image object without one. Keep the explicit `alt=""` escape hatch
-// documented above; a missing value is treated as decorative rather than fatal.
+// `alt` attribute is required by the platform. Keep the explicit `alt=""`
+// escape hatch documented above; a missing value is treated as decorative
+// rather than fatal.
 const alt = altProp ?? '';
 
 // --- Prop coercion (tolerate stringified numbers) --------------------------

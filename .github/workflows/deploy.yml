@@ -1,20 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Publishes the static build (including the TinaCMS admin at /admin/) to GitHub
-# Pages. Unlike actions.yaml (CI only), this runs the *production* build
-# (`npm run build` = `tinacms build --content=local`), which bakes the site into
-# TinaCloud-backed mode so /admin can authenticate against TinaCloud.
-#
-# Required repo secret:
-#   TINA_TOKEN  – from the TinaCloud dashboard (Settings -> Tokens).
-# The public client id below is safe to commit (it ships in the client bundle).
-#
-# Note for local builds on Windows: if the project path contains a space
-# (e.g. "Dalab Site"), the Tina CLI's GraphQL glob loader misparses the path.
-# Workaround: run the two build steps via the 8.3 short path, e.g.
-#   node node_modules/@tinacms/cli/dist/index.js build --local --skip-cloud-checks --rootPath "D:\Work\Sites\DALABS~1"
-#   TINA_LOCAL_URL=http://localhost:4001/graphql NODE_ENV=production npx astro build
-# (Get the short path with: (New-Object -ComObject Scripting.FileSystemObject).GetFolder('<path>').ShortPath)
+# Publishes the static build to GitHub Pages.
 
 on:
   push:
@@ -36,10 +22,6 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    env:
-      PUBLIC_TINA_CLIENT_ID: 5bec161b-af9f-4fb9-986f-7a822c92bf4a
-      TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7

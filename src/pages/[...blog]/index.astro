@@ -3,7 +3,6 @@ import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 
 import merge from 'lodash.merge';
 import type { ImageMetadata } from 'astro';
-import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import SinglePost from '~/components/blog/SinglePost.astro';
 import ToBlogLink from '~/components/blog/ToBlogLink.astro';
@@ -22,9 +21,6 @@ import RelatedPosts from '~/components/blog/RelatedPosts.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'astrowind:config';
-import { getBlogPost } from '~/lib/tina/data';
-import { resolveRelativePath } from '~/lib/tina/paths';
-import { islands } from '~/lib/tina/islands';
 
 export const prerender = true;
 
@@ -91,32 +87,14 @@ const breadcrumbs = [
     : []),
   { text: post.title },
 ];
-
-// Visual editing: fetch the Tina record for this document so the bridge can
-// seed the form and the editable regions get `data-tina-field` markers. Returns
-// empty data outside a Tina context (e.g. plain production build) — the page
-// then renders normally without markers.
-const relativePath = resolveRelativePath('post', post.id);
-const blogResult = relativePath ? await getBlogPost(relativePath) : null;
-const blogTinaData = !blogResult ? null : blogResult.data?.blogPost;
 ---
 
 <Layout metadata={metadata}>
   <StructuredData slot="head" schema={articleSchema} />
   <Breadcrumbs bar hideCurrent items={breadcrumbs} />
-  {
-    blogTinaData && relativePath ? (
-      <TinaIsland name="blogPost" wrapper={islands.blogPost.wrapper} params={{ relativePath }} primary>
-        <SinglePost post={{ ...post, image: image }} url={url} tinaData={blogTinaData}>
-          {post.Content && <post.Content />}
-        </SinglePost>
-      </TinaIsland>
-    ) : (
-      <SinglePost post={{ ...post, image: image }} url={url}>
-        {post.Content && <post.Content />}
-      </SinglePost>
-    )
-  }
+  <SinglePost post={{ ...post, image: image }} url={url}>
+    {post.Content && <post.Content />}
+  </SinglePost>
   <ToBlogLink />
   <RelatedPosts post={post} />
 </Layout>

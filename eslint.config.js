@@ -68,7 +68,6 @@ export default [
       'types.generated.d.ts',
       '.astro',
       'public/admin',
-      'tina/__generated__',
       // Obsidian/Vault CMS: installed plugin bundles are third-party code
       '.obsidian',
       '_bases',

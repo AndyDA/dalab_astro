@@ -7,11 +7,9 @@
     "node": "22.x || 24.x || 26.x"
   },
   "scripts": {
-    "dev": "tinacms dev -c \"astro dev\"",
-    "tina:generate": "tinacms build --local --skip-cloud-checks --skip-indexing --skip-search-index",
+    "dev": "astro dev",
     "start": "astro dev",
-    "build": "tinacms build --content=local -c \"astro build\"",
-    "build:local": "tinacms build --local --skip-cloud-checks -c \"astro build\"",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "check": "npm run check:astro && npm run check:eslint && npm run check:prettier",
@@ -32,18 +30,14 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
     "@astrojs/vercel": "^11.0.22",
-    "@tinacms/astro": "^0.8.0",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "astro-icon": "^1.1.5",
     "astro-seo": "^1.2.0",
     "limax": "4.2.3",
     "lodash.merge": "^4.6.2",
-    "tinacms": "^3.15.2",
     "unpic": "^4.2.2"
   },
-  "optionalDependencies": {
-    "@esbuild/win32-x64": "^0.28.2"
-  },
+  "optionalDependencies": {},
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.3.10",
@@ -54,7 +48,6 @@
     "@iconify-json/tabler": "^1.2.38",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.3",
-    "@tinacms/cli": "^4.0.5",
     "@types/js-yaml": "^4.0.9",
     "@types/lodash.merge": "^4.6.9",
     "@types/mdx": "^2.0.14",

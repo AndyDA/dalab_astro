@@ -4,7 +4,7 @@ import type { MetaDataOpenGraph } from '~/types';
 
 // Lazy-loaded glob of local images. The glob runs once and is cached.
 // Two sources are merged:
-//   - `~/assets/images/**` — theme + TinaCMS media library
+//   - `~/assets/images/**` — theme images
 //   - `~/data/**`          — Obsidian/Vault CMS attachments, which live in an
 //                            `attachments/` subfolder next to the note that
 //                            references them (see `.obsidian/app.json`).
@@ -42,10 +42,9 @@ export const findImage = async (
 ): Promise<string | ImageMetadata | undefined | null> => {
   if (typeof imagePath !== 'string') return imagePath;
   if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) return imagePath;
-  // Tina's repo-based media store addresses uploads as `/images/<file>`
-  // (mediaRoot = "images"). Map that back to the source asset so the image is
-  // resolved through the same `~/assets/images` glob and optimized by Astro,
-  // instead of being emitted as a plain (and, in `src/`, unserved) <img> src.
+  // `/images/<file>` paths are mapped back to the source asset so the image is
+  // resolved through the `~/assets/images` glob and optimized by Astro,
+  // instead of being emitted as a plain  src.
   if (imagePath.startsWith('/images/')) {
     imagePath = `~/assets/images/${imagePath.slice('/images/'.length)}`;
   }
